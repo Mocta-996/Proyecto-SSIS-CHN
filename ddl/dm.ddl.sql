@@ -120,20 +120,12 @@ CREATE TABLE dm.dm_fact_evaluacion_riesgo (
     CONSTRAINT FK_dm_fact_evaluacion_contrato FOREIGN KEY (contrato_key) REFERENCES dm.dm_fact_contrato(contrato_key)
 );
 
-
-
-
 -- Índices DataMart (dm)
 CREATE NONCLUSTERED INDEX IDX_dm_fact_contrato_cliente_producto 
 ON dm.dm_fact_contrato (cliente_key, producto_key) INCLUDE (saldo_actual);
 
 CREATE NONCLUSTERED INDEX IDX_dm_fact_transaccion_fecha_canal 
-ON dm.dm_fact_transaccion (fecha_transaccion_key, codigo_canal_transaccion) INCLUDE (monto);
+ON dm.dm_fact_transaccion (fecha_transaccion, codigo_canal_transaccion) INCLUDE (monto);
 
-CREATE NONCLUSTERED INDEX IX_dm_fact_evaluacion_cliente_fecha 
-ON dm.dm_fact_evaluacion_riesgo (cliente_key, fecha_evaluacion_key DESC) 
-INCLUDE (categoria_actual);
-
--- Índices columnstore para análisis
-CREATE NONCLUSTERED COLUMNSTORE INDEX IDX_dm_fact_transaccion_columnstore 
-ON dm.dm_fact_transaccion (fecha_transaccion_key, contrato_key, monto, codigo_canal_transaccion);
+CREATE NONCLUSTERED INDEX IDX_dm_fact_evaluacion_cliente_fecha 
+ON dm.dm_fact_evaluacion_riesgo (cliente_key, fecha_evaluacion DESC)  INCLUDE (categoria_actual);
