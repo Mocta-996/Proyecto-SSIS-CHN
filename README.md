@@ -36,7 +36,7 @@ Cumplimiento normativas SIB (categorías A, B, C, D, E)
 - Información geográfica completa por departamento/municipio
 
 #### Modelo ER
-<img src='./modelos/ER-chn.PNG' />
+<img src='./modelos/ER-chn.png' />
 
 ### MODELO Data Mart
 #### Modelo Implementado: **Modelo Constelación**
@@ -49,7 +49,7 @@ Cumplimiento normativas SIB (categorías A, B, C, D, E)
 - Evaluaciones de riesgos
 - Transacciones
 
-<img src='./modelos/DM-chn.PNG' />
+<img src='./modelos/DM-chn.png' />
 
 
 ## 2. Scripts DDL
@@ -63,7 +63,7 @@ Herramientas:
 ### Flujo de control 
 El paquete desarrollado en SQL Server Integration Services (SSIS) implementa el proceso ETL (Extracción, Transformación y Carga) para poblar el datamart.
 
-<img src='./modelos/Flujo de control.PNG' />
+<img src='./modelos/Flujo de control.png' />
 
 1. Limpieza de Tablas de Dimensiones
 
@@ -73,28 +73,28 @@ Este paso garantiza que no existan registros duplicados o inconsistencias previa
 2. Carga de Dimensiones
 - Carga de dm_dim_producto
 
-<img src='./modelos/dim_producto.PNG' />
+<img src='./modelos/dim_producto.png' />
 
 - Carga de dm_dim_agencia
 
-<img src='./modelos/dim_agencia.PNG' />
+<img src='./modelos/dim_agencia.png' />
 
 - Carga de dm_dim_cliente
 
-<img src='./modelos/dim_cliente.PNG' />
+<img src='./modelos/dim_cliente.png' />
 
 3. Carga de Tablas de Hechos
 - Carga de dm_fact_contrato
 
-<img src='./modelos/fact_contrato.PNG' />
+<img src='./modelos/fact_contrato.png' />
 
 - Carga de dm_fact_transaccion
 
-<img src='./modelos/fact_transaccion.PNG' />
+<img src='./modelos/fact_transaccion.png' />
 
 - Carga de dm_fact_evaluacion_riesgo
 
-<img src='./modelos/fact_evaluacion_riesgo.PNG' />
+<img src='./modelos/fact_evaluacion_riesgo.png' />
 
 4. Orden de Ejecución
 
