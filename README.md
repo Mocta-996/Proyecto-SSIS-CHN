@@ -312,9 +312,9 @@ Se propone el siguiente flujo para limpiar datos.
 - **Tarea script:**
 
 Elemento para cargar, analizar y limpiar datos DPI, NIT, teléfonos y
-direcciones, a partir de la carga de un origen (tabla) y guardar los datos limpios en una tabla temporal, mediante un script con el lenguaje C#. 
+direcciones, a partir de la carga de datos de un origen (tabla) y guardar dichos datos limpios en una tabla temporal, mediante un script con el lenguaje C#. 
 
-El proceso de limpieza consiste en analizar cada dato con una expresion determinada expresion regular. 
+El proceso de limpieza consiste en analizar cada registro con una determinada expresion regular REGEX. 
 
 **Script propuesto**
 ```cs
@@ -329,7 +329,7 @@ public void Main()
         string TablaDestino = Dts.Variables["User::TablaDestino"].Value.ToString();
         string FolderError = Dts.Variables["User::FolderError"].Value.ToString();
 
-        // Expresiones regulares para Guatemala
+        // Expresiones regularess
         Regex dpiRegex = new Regex(@"^\d{13}$");
         Regex nitRegex = new Regex(@"^\d{8}$");        
         Regex telefonoRegex = new Regex(@"^\d{8}$");   
@@ -430,7 +430,7 @@ private void InsertarRegistroLimpio(int clienteIdOriginal, string dpi, string ni
     command.ExecuteNonQuery();
 }
 
-
+// Metodos de limpieza
 private string LimpiarDPI(string dpi, Regex dpiRegex)
 {
     if (string.IsNullOrEmpty(dpi)) return null;
